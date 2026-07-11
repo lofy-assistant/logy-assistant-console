@@ -25,6 +25,8 @@ export function LogoutButton() {
             className="admin-logout-btn"
             disabled={loading}
             id="logout-button"
+            aria-label="Sign out"
+            type="button"
         >
             {loading ? (
                 <Loader2 size={14} className="login-spinner" />

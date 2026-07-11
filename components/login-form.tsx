@@ -1,10 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { cn } from "@/lib/utils"
+import { cn, getSafeRedirectPath } from "@/lib/utils"
 import { loginSchema } from "@/lib/schemas/login"
 import { Button } from "@/components/ui/button"
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import {
   Card,
   CardContent,
@@ -24,6 +24,7 @@ export function LoginForm({
   ...props
 }: React.ComponentProps<"div">) {
   const router = useRouter()
+  const searchParams = useSearchParams()
   const [identifier, setIdentifier] = React.useState("")
   const [password, setPassword] = React.useState("")
   const [loading, setLoading] = React.useState(false)
@@ -55,8 +56,8 @@ export function LoginForm({
         return
       }
 
-      // On success the server sets the session cookie. Redirect to dashboard.
-      router.push('/dashboard/')
+      const redirectTo = getSafeRedirectPath(searchParams.get('redirect'))
+      router.push(redirectTo)
     } catch {
       setError('An unexpected error occurred')
     } finally {
@@ -106,7 +107,7 @@ export function LoginForm({
                 />
               </Field>
               {error ? (
-                <div className="text-sm text-red-600">{error}</div>
+                <div role="alert" className="text-sm text-red-600">{error}</div>
               ) : null}
               <Field>
                 <Button size="lg" type="submit" disabled={loading}>

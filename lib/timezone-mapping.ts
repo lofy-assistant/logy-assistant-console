@@ -76,6 +76,7 @@ export const timezoneToCountry: Record<string, CountryData> = {
   'Europe/Budapest': { code: 'HUN', name: 'Hungary', continent: 'Europe', region: 'Eastern Europe' },
   'Europe/Bucharest': { code: 'ROU', name: 'Romania', continent: 'Europe', region: 'Eastern Europe' },
   'Europe/Kiev': { code: 'UKR', name: 'Ukraine', continent: 'Europe', region: 'Eastern Europe' },
+  'Europe/Kyiv': { code: 'UKR', name: 'Ukraine', continent: 'Europe', region: 'Eastern Europe' },
   
   // Americas - North America
   'America/New_York': { code: 'USA', name: 'United States', continent: 'Americas', region: 'North America' },

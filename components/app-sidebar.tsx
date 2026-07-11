@@ -122,7 +122,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         if (sessionUser) {
           setUser({
             name: sessionUser.displayName ?? sessionUser.name ?? initialUser.name,
-            email: initialUser.email,
+            email: sessionUser.lofyId ? `@${sessionUser.lofyId}` : initialUser.email,
             avatar: initialUser.avatar,
           });
         }
